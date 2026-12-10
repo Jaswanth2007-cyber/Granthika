@@ -2166,6 +2166,159 @@ body {
   color: var(--brass-ink);
 }
 
+/* ==========================================================================
+   QR / Barcode Scanner Desk, ISBN Lookup & Book QR Modal
+   ========================================================================== */
+.isbn-lookup-box {
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--brass-400);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.isbn-lookup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.isbn-lookup-row input {
+  flex: 1 1 180px;
+  min-height: 38px;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+.isbn-match-box {
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brass-400);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+}
+
+.scanner-counter-card {
+  margin-bottom: 1.15rem;
+  border-color: var(--border-strong);
+}
+
+.scanner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.scanner-mode-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-input);
+}
+
+.scanner-mode-btn {
+  min-height: 34px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scanner-mode-btn[aria-pressed="true"] {
+  background: var(--bg-elevated);
+  border-color: var(--brass-400);
+  color: var(--text-primary);
+}
+
+.scan-banner {
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 0.9rem;
+}
+
+.scan-banner.is-success {
+  border-color: var(--success-500);
+  background: var(--success-soft);
+  color: var(--success-500);
+}
+
+.scan-banner.is-warn {
+  border-color: var(--brass-400);
+  color: var(--text-primary);
+}
+
+.scan-banner.is-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+#qr-reader-mount {
+  width: 100%;
+  min-height: 240px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: #0b111c;
+}
+
+.qr-modal-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  padding: 1rem 0.5rem;
+}
+
+.qr-modal-frame {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+.qr-modal-frame img {
+  display: block;
+  width: 220px;
+  height: 220px;
+}
+
+.qr-code-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+
 
 
 

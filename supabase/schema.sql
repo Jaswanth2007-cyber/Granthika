@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS books (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
   author TEXT NOT NULL,
+  publisher TEXT,
+  isbn TEXT,
   department TEXT NOT NULL,
   subject TEXT,
   level TEXT,
@@ -34,6 +36,9 @@ CREATE TABLE IF NOT EXISTS books (
   date_added DATE DEFAULT CURRENT_DATE,
   borrow_count INT NOT NULL DEFAULT 0
 );
+
+ALTER TABLE books ADD COLUMN IF NOT EXISTS publisher TEXT;
+ALTER TABLE books ADD COLUMN IF NOT EXISTS isbn TEXT;
 
 CREATE TABLE IF NOT EXISTS borrows (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -82,6 +87,7 @@ CREATE TABLE IF NOT EXISTS purchase_list (
   added_at DATE DEFAULT CURRENT_DATE
 );
 
+CREATE INDEX IF NOT EXISTS idx_books_isbn ON books (isbn);
 CREATE INDEX IF NOT EXISTS idx_borrows_book_status ON borrows (book_id, status);
 CREATE INDEX IF NOT EXISTS idx_borrows_user_status ON borrows (user_id, status);
 CREATE INDEX IF NOT EXISTS idx_alerts_book_status ON alerts (book_id, status);

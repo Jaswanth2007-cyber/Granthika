@@ -584,7 +584,7 @@
       <p>We searched all ${totalCount} Central Library titles for “${esc(cleanQ)}”. Want librarians to consider stocking it?</p>
       <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; margin-top:0.4rem;">
         <button type="button" class="btn ${alreadyRequested ? "btn-ghost" : "btn-primary"}" id="empty-request-btn" data-query="${esc(cleanQ)}" ${alreadyRequested ? "disabled" : ""}>
-          ${alreadyRequested ? "Requested ✓" : "Request this topic for the library"}
+          ${alreadyRequested ? "Requested ✓" : "Request this title for the library"}
         </button>
         <button type="button" class="btn btn-ghost" id="empty-reset-btn">Show all recommendations</button>
       </div>
@@ -608,7 +608,7 @@
           reqBtn.classList.add("btn-ghost");
         } else {
           reqBtn.disabled = false;
-          reqBtn.textContent = "Request this topic for the library";
+          reqBtn.textContent = "Request this title for the library";
         }
       });
     }

@@ -259,11 +259,22 @@
     <div class="book-drawer-panel" id="book-form-panel"></div>
   </dialog>
 
+  <!-- Camera Barcode & QR Scanner Modal -->
+  <dialog id="qr-scanner-dialog" class="book-drawer" aria-label="Camera barcode and QR scanner">
+    <div class="book-drawer-panel" id="qr-scanner-panel"></div>
+  </dialog>
+
+  <!-- Book Demo QR Code Modal -->
+  <dialog id="book-qr-dialog" class="book-drawer" aria-label="Book QR code">
+    <div class="book-drawer-panel" id="book-qr-panel"></div>
+  </dialog>
+
   <!-- Non-blocking Voice & Status Toast -->
   <div id="voice-toast" class="voice-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script defer src="js/config.js"></script>
   <script defer src="js/store.js"></script>
   <script defer src="js/search.js"></script>

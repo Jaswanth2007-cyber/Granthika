@@ -1356,6 +1356,8 @@
       id: r.id,
       title: r.title,
       author: r.author,
+      publisher: r.publisher || "",
+      isbn: r.isbn || "",
       department: r.department,
       subject: r.subject || "General",
       level: r.level || "Core",
@@ -1367,6 +1369,68 @@
       availableCopies: Math.max(0, Number(r.available_copies ?? 0)),
       dateAdded: r.date_added || daysAgoISO(0),
       borrowCount: Number(r.borrow_count ?? 0)
+    };
+  }
+
+  function normalizeIsbn(raw) {
+    return String(raw || "")
+      .trim()
+      .replace(/[^0-9xX]/g, "")
+      .toUpperCase();
+  }
+
+  function findBookByScanCode(rawCode) {
+    const trimmed = String(rawCode || "").trim();
+    if (!trimmed) return null;
+
+    if (/^GRANTHIKA:BOOK:/i.test(trimmed)) {
+      const targetId = trimmed.slice(15).trim().toLowerCase();
+      return state.books.find((b) => String(b.id || "").toLowerCase() === targetId) || null;
+    }
+
+    const byExactId = state.books.find((b) => String(b.id || "").toLowerCase() === trimmed.toLowerCase());
+    if (byExactId) return byExactId;
+
+    const normIsbn = normalizeIsbn(trimmed);
+    if (normIsbn.length >= 10) {
+      return state.books.find((b) => normalizeIsbn(b.isbn) === normIsbn) || null;
+    }
+    return null;
+  }
+
+  async function fetchMemberQuota(rollNumber) {
+    const cleanRoll = String(rollNumber || "").trim();
+    const upper = cleanRoll.toUpperCase();
+    const activeCount = state.borrows.filter(
+      (br) => br.status !== "returned" && String(br.rollNumber || "").toUpperCase() === upper
+    ).length;
+
+    let fullName = cleanRoll;
+    let role = upper.startsWith("FAC-") ? "lecturer" : "student";
+    let maxBooks = role === "lecturer" ? 5 : 2;
+
+    const client = getSupabaseClient();
+    if (client && upper) {
+      try {
+        const { data: profile } = await client
+          .from("profiles")
+          .select("full_name, role, max_books")
+          .ilike("roll_number", cleanRoll)
+          .maybeSingle();
+        if (profile) {
+          fullName = profile.full_name || fullName;
+          role = profile.role || role;
+          maxBooks = Number(profile.max_books) || maxBooks;
+        }
+      } catch (_) {}
+    }
+
+    return {
+      rollNumber: upper,
+      fullName,
+      role,
+      activeCount,
+      maxBooks
     };
   }
 
@@ -2063,6 +2127,8 @@
       id: "bk-" + Date.now(),
       title: String(payload.title || "").trim(),
       author: String(payload.author || "").trim(),
+      publisher: String(payload.publisher || "").trim(),
+      isbn: normalizeIsbn(payload.isbn || ""),
       department: payload.department || "General",
       subject: String(payload.subject || "General").trim(),
       level: payload.level || "Core",
@@ -2087,6 +2153,8 @@
         id: newBook.id,
         title: newBook.title,
         author: newBook.author,
+        publisher: newBook.publisher || null,
+        isbn: newBook.isbn || null,
         department: newBook.department,
         subject: newBook.subject,
         level: newBook.level,
@@ -2114,6 +2182,12 @@
     const book = getBookById(bookId);
     if (!book) return null;
     Object.assign(book, patch);
+    if (patch.isbn !== undefined) {
+      book.isbn = normalizeIsbn(patch.isbn);
+    }
+    if (patch.publisher !== undefined) {
+      book.publisher = String(patch.publisher || "").trim();
+    }
     if (typeof patch.tags === "string") {
       book.tags = patch.tags
         .split(",")
@@ -2131,6 +2205,8 @@
         .update({
           title: book.title,
           author: book.author,
+          publisher: book.publisher || null,
+          isbn: book.isbn || null,
           department: book.department,
           subject: book.subject,
           level: book.level,
@@ -2359,6 +2435,9 @@
     login,
     logout,
     getBookById,
+    normalizeIsbn,
+    findBookByScanCode,
+    fetchMemberQuota,
     getMostBorrowed,
     getNewArrivals,
     getReturnedAlertsForSession,
