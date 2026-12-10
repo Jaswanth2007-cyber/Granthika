@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Granthika — Smart Central Library Search</title>
+  <meta name="description" content="Granthika — Smart book search and recommendation platform built for our college Central Library. Say what you need. We'll find the shelf.">
+  <meta name="theme-color" content="#111317">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#try-granthika">Skip to Try Granthika</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="wordmark" aria-label="Granthika Home">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span class="wordmark-text">GRANTHIKA</span>
+      </a>
+      <div class="header-actions">
+        <span class="library-pill">CENTRAL LIBRARY · AISLES 1–4B</span>
+        <a href="#try-granthika" class="btn btn-cream btn-sm js-try-link">Try Granthika</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Shared 3D Central Library Experience: Hero + Scroll-Driven Rotation Tour -->
+    <section id="experience" class="experience" aria-label="Central Library 3D Spatial Tour">
+      <div id="stage-frame" class="stage-frame">
+        <div class="granite-glow" aria-hidden="true"></div>
+
+        <!-- Hero Headline (visible at top, gently yields during tour chapters on desktop) -->
+        <div class="hero-copy" id="hero-copy">
+          <h1 class="hero-title">
+            <span class="hero-title-serif">Say what you need.</span>
+            <span class="hero-title-sans">We’ll find the shelf.</span>
+          </h1>
+          <p class="hero-subtitle">A spatial book discovery guide built around our Central Library’s counter, stacks, and reading rooms.</p>
+        </div>
+
+        <!-- 3D Cylindrical Library Rotunda -->
+        <div class="rotunda-shell" role="region" aria-roledescription="carousel" aria-label="Central Library Zones">
+          <div class="rotunda-viewport" id="rotunda-viewport">
+            <div class="rotunda-ring" id="rotunda-ring">
+              <figure class="facet" data-facet="0" data-chapter="0" style="--i: 0;" role="group" aria-roledescription="slide" aria-label="1 of 7: Circulation Desk Issues">
+                <img src="assets/library/01-counter-issues.jpg" width="1024" height="460" alt="Central Library curved teak circulation desk marked Silence and Issues with rolling book display cart and usage whiteboard" decoding="async" fetchpriority="high">
+                <span class="facet-scrim" aria-hidden="true"></span>
+              </figure>
+
+              <figure class="facet" data-facet="1" data-chapter="0" style="--i: 1;" role="group" aria-roledescription="slide" aria-label="2 of 7: Circulation Desk Returns">
+                <img src="assets/library/02-counter-returns.jpg" width="1024" height="460" alt="Teak Returns and Silence counter facing into the Central Library steel book stacks" decoding="async" fetchpriority="high">
+                <span class="facet-scrim" aria-hidden="true"></span>
+              </figure>
+
+              <figure class="facet is-front" data-facet="2" data-chapter="1" style="--i: 2;" role="group" aria-roledescription="slide" aria-label="3 of 7: Aisles 1 to 4B Front View">
+                <img src="assets/library/03-aisles-front.jpg" width="1024" height="460" alt="Numbered steel book stacks 1 through 4-B featuring Aisle 3 CSE AI and ML, Computer Science and Engineering, Information Technology, and yellow index sheets" decoding="async" fetchpriority="high">
+                <span class="facet-scrim" aria-hidden="true"></span>
+              </figure>
+
+              <figure class="facet" data-facet="3" data-chapter="1" style="--i: 3;" role="group" aria-roledescription="slide" aria-label="4 of 7: Aisle 4 CSE and IT Perspective">
+                <img src="assets/library/04-aisles-perspective.jpg" width="1024" height="460" alt="Perspective down Aisles 4-A, 4, and 4-B for Computer Science and Engineering and Information Technology alongside royal-blue study chairs" decoding="async" fetchpriority="high">
+                <span class="facet-scrim" aria-hidden="true"></span>
+              </figure>
+
+              <figure class="facet" data-facet="4" data-chapter="2" style="--i: 4;" role="group" aria-roledescription="slide" aria-label="5 of 7: Reference Racks and Digital Library">
+                <img src="assets/library/05-reference-digital.jpg" width="1024" height="460" alt="Competitive exam and GATE reference shelves on granite floor leading to the Digital Library glass entrance" decoding="async">
+                <span class="facet-scrim" aria-hidden="true"></span>
+              </figure>
+
+              <figure class="facet" data-facet="5" data-chapter="2" style="--i: 5;" role="group" aria-roledescription="slide" aria-label="6 of 7: Study Hall and QR Directory">
+                <img src="assets/library/06-study-hall.jpg" width="1024" height="460" alt="Wooden study hall reading tables with bright royal-blue chairs, book bays, and pillar QR resource directory" decoding="async">
+                <span class="facet-scrim" aria-hidden="true"></span>
+              </figure>
+
+              <figure class="facet" data-facet="6" data-chapter="2" style="--i: 6;" role="group" aria-roledescription="slide" aria-label="7 of 7: Periodicals and Newspapers Room">
+                <img src="assets/library/07-periodicals-wall.jpg" width="1024" height="460" alt="Wooden periodicals display wall below All great leaders are great readers sign next to News Papers and Magazines reading room" decoding="async" fetchpriority="high">
+                <span class="facet-scrim" aria-hidden="true"></span>
+              </figure>
+            </div>
+
+            <!-- Granite Floor Reflection Plane -->
+            <div class="granite-floor" aria-hidden="true"></div>
+
+            <!-- Tactile Index-Card Yellow Shelf Callout -->
+            <aside class="callout-card" id="callout-card" aria-label="Active library zone">
+              <div class="callout-meta">
+                <span class="callout-dot" aria-hidden="true"></span>
+                <span class="callout-kicker" id="callout-kicker">ZONE 02 · STACK 03</span>
+              </div>
+              <h2 class="callout-title" id="callout-title">AISLE 3 · CSE (AI &amp; ML)</h2>
+              <p class="callout-sub" id="callout-sub">Stacks 1–4B · Computer Science &amp; IT</p>
+            </aside>
+          </div>
+
+          <!-- Interactive Zone Controls + WCAG 2.2.2 Pause Button -->
+          <div class="rotunda-controls">
+            <div class="step-arrows">
+              <button type="button" class="icon-btn" id="prev-facet" aria-label="Previous library zone">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="icon-btn" id="next-facet" aria-label="Next library zone">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <nav class="zone-track" id="zone-track" aria-label="Library zones">
+              <button type="button" class="zone-btn" data-zone="0" data-target-facet="0">
+                <span class="zone-num">01</span>
+                <span class="zone-label">COUNTER</span>
+              </button>
+              <span class="zone-divider" aria-hidden="true"></span>
+              <button type="button" class="zone-btn is-active" data-zone="1" data-target-facet="2" aria-current="true">
+                <span class="zone-num">02</span>
+                <span class="zone-label">AISLES</span>
+              </button>
+              <span class="zone-divider" aria-hidden="true"></span>
+              <button type="button" class="zone-btn" data-zone="2" data-target-facet="5">
+                <span class="zone-num">03</span>
+                <span class="zone-label">STUDY AREA</span>
+              </button>
+            </nav>
+
+            <button type="button" class="pause-btn" id="toggle-spin">Pause rotation</button>
+          </div>
+
+          <p class="visually-hidden" id="live-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- Shared Footer Slot inside Stage: Hero Scroll Cue swaps smoothly with Tour HUD -->
+        <div class="stage-footer-slot">
+          <a href="#tour-chapters" class="scroll-cue" id="scroll-cue" aria-label="Scroll to rotate through the Central Library">
+            <span>Scroll to tour the library</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 2V12M7 12L3 8M7 12L11 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <div class="tour-hud" id="tour-hud" aria-hidden="true">
+            <span class="tour-hud-step" id="tour-hud-step">01 / THE CIRCULATION COUNTER</span>
+            <p class="tour-hud-copy" id="tour-hud-copy">From the curved teak Issues &amp; Returns counter, every topic query maps straight to its exact bay.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Chapters (Drive ScrollTrigger on all viewports + provide static views under reduced motion) -->
+      <div id="tour-chapters" class="tour-chapters">
+        <article class="chapter" data-chapter="0" id="chapter-counter">
+          <div class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">01 · THE COUNTER</span>
+              <span class="chapter-tag">ISSUES &amp; RETURNS</span>
+            </div>
+            <h3>Start at the curved teak desk — without the guesswork.</h3>
+            <p>Walk past the Issues &amp; Returns desk, new-arrivals wooden cart, and usage boards knowing the exact shelf waiting inside.</p>
+          </div>
+          <div class="chapter-reduced-media">
+            <figure class="reduced-plate">
+              <img src="assets/library/02-counter-returns.jpg" width="1024" height="460" alt="Curved teak Returns and Silence desk looking toward the numbered book stacks" loading="lazy" decoding="async">
+              <figcaption>Returns &amp; Silence Counter · Central Library</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="chapter" data-chapter="1" id="chapter-aisles">
+          <div class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">02 · THE AISLES</span>
+              <span class="chapter-tag">STACKS 1 – 4B</span>
+            </div>
+            <h3>Every steel bay from CSE (AI &amp; ML) to Information Technology.</h3>
+            <p>Whether a book sits in Aisle 3 or Bays 4-A and 4-B behind the yellow index sheets, Granthika points straight to the rack.</p>
+          </div>
+          <div class="chapter-reduced-media">
+            <figure class="reduced-plate">
+              <img src="assets/library/04-aisles-perspective.jpg" width="1024" height="460" alt="Perspective down Aisles 4-A, 4, and 4-B for Computer Science and Engineering and Information Technology" loading="lazy" decoding="async">
+              <figcaption>Aisles 4-A / 4 / 4-B · CSE &amp; IT Stacks</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="chapter" data-chapter="2" id="chapter-study">
+          <div class="chapter-card">
+            <div class="chapter-head">
+              <span class="chapter-badge">03 · STUDY AREA</span>
+              <span class="chapter-tag">DIGITAL LIBRARY &amp; PERIODICALS</span>
+            </div>
+            <h3>From GATE reference shelves to the quiet reading tables.</h3>
+            <p>Move effortlessly between competitive-exam racks, the Digital Library wing, QR resource boards, and the Magazines &amp; Journals wall.</p>
+          </div>
+          <div class="chapter-reduced-media chapter-reduced-pair">
+            <figure class="reduced-plate">
+              <img src="assets/library/05-reference-digital.jpg" width="1024" height="460" alt="GATE and competitive reference shelves beside the Digital Library wing" loading="lazy" decoding="async">
+              <figcaption>Reference Racks &amp; Digital Library Wing</figcaption>
+            </figure>
+            <figure class="reduced-plate">
+              <img src="assets/library/06-study-hall.jpg" width="1024" height="460" alt="Wooden study hall tables with royal-blue chairs and QR directory" loading="lazy" decoding="async">
+              <figcaption>Study Hall · Reading Tables &amp; QR Directory</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Closing CTA Section -->
+    <section id="try-granthika" class="closing" aria-labelledby="closing-heading">
+      <div class="closing-card">
+        <div class="closing-stamp">CENTRAL LIBRARY · BUILT FOR OUR CAMPUS</div>
+        <h2 id="closing-heading" class="closing-title">
+          Every rack, aisle, and reading table — mapped to what you’re looking for.
+        </h2>
+        <p class="closing-sub">
+          Skip wandering bay by bay between classes. Let Granthika route your next query straight to the right shelf.
+        </p>
+        <div class="closing-actions">
+          <a href="#try-granthika" id="try-cta" class="btn btn-cobalt btn-lg js-try-link">
+            <span>Try Granthika</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <p class="cta-status" id="cta-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">GRANTHIKA</span>
+      <span class="footer-note">Smart Book Search &amp; Recommendation · Central Library Edition</span>
+    </div>
+  </footer>
+
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
