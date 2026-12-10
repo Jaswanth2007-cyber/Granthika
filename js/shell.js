@@ -246,7 +246,7 @@
     if (isLib) {
       loginSubmitBtn.textContent = "Sign in as Librarian";
     } else if (isReg) {
-      loginSubmitBtn.textContent = "Create Student / Lecturer account";
+      loginSubmitBtn.textContent = "Create Account & Enter";
     } else {
       loginSubmitBtn.textContent = "Sign in as Student / Lecturer";
     }
@@ -259,8 +259,8 @@
     tabStudent.setAttribute("aria-selected", String(!isLib));
     tabLibrarian.setAttribute("aria-selected", String(isLib));
 
-    loginIdLabel.textContent = isLib ? "Staff ID" : "Roll Number / Faculty ID";
-    loginIdInput.placeholder = isLib ? "e.g. LIB-104" : "e.g. 22501A0542 or FAC-102";
+    loginIdLabel.textContent = isLib ? "Staff ID or Email" : "Roll Number / Faculty ID";
+    loginIdInput.placeholder = isLib ? "e.g. LIB-104 or staff email" : "e.g. 22501A0542 or FAC-102";
     setAuthMode(isLib ? "signin" : selectedAuthMode);
     renderTurnstile();
   }
@@ -332,6 +332,9 @@
       currentRoute = res.session.role === "librarian" ? "overview" : "home";
       topBarNotice = "";
       renderShell();
+    } catch (err) {
+      loginError.textContent = (err && err.message) || "Unexpected authentication error.";
+      resetTurnstile();
     } finally {
       authBusy = false;
       loginSubmitBtn.disabled = false;

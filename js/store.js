@@ -1259,11 +1259,10 @@
   }
 
   function identifierToEmail(identifier) {
-    const clean = String(identifier || "")
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9._-]/g, "");
-    return (clean || "user") + "@granthika.college";
+    const trimmed = String(identifier || "").trim().toLowerCase();
+    if (!trimmed) return "user@granthika.college";
+    if (trimmed.includes("@")) return trimmed;
+    return trimmed + "@granthika.college";
   }
 
   function shouldIgnoreUnmetQuery(query) {
@@ -1610,13 +1609,15 @@
 
     const client = getSupabaseClient();
     if (client) {
+      const normalizedRoll = cleanId.toUpperCase();
+      const maxBooks = safeRole === "lecturer" ? 5 : 2;
       const { data, error } = await client.auth.signUp({
         email: identifierToEmail(cleanId),
         password: pwd,
         options: {
           captchaToken: captchaToken || undefined,
           data: {
-            roll_number: cleanId,
+            roll_number: normalizedRoll,
             full_name: cleanName,
             role: safeRole
           }
@@ -1630,8 +1631,29 @@
         return {
           ok: true,
           requiresVerification: true,
-          message: "Account created. Verify or sign in with your new credentials."
+          message: "Account created, but email confirmation is enabled in Supabase Auth. Verify email or disable Confirm Email in Auth settings."
         };
+      }
+
+      if (data.user) {
+        const { data: existingProfile } = await client
+          .from("profiles")
+          .select("id")
+          .eq("id", data.user.id)
+          .maybeSingle();
+
+        if (!existingProfile) {
+          const { error: insertErr } = await client.from("profiles").insert({
+            id: data.user.id,
+            roll_number: normalizedRoll,
+            full_name: cleanName,
+            role: safeRole,
+            max_books: maxBooks
+          });
+          if (insertErr && insertErr.code !== "23505") {
+            return { ok: false, message: insertErr.message || "Account created, but profile setup failed." };
+          }
+        }
       }
 
       const session = await buildSessionFromSupabaseUser(data.user);
