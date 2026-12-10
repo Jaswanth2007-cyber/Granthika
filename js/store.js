@@ -1594,11 +1594,13 @@
     return { ok: true, session };
   }
 
-  async function registerAccount({ fullName, identifier, accountType, password, captchaToken }) {
+  async function registerAccount({ fullName, identifier, password, captchaToken }) {
     const cleanName = String(fullName || "").trim();
     const cleanId = String(identifier || "").trim();
     const pwd = String(password || "");
-    const safeRole = accountType === "lecturer" ? "lecturer" : "student";
+    // Enforce Student (2-book cap) on all public self-registrations; Lecturers are promoted by Librarians
+    const safeRole = "student";
+    const maxBooks = 2;
 
     if (!cleanName || !cleanId) {
       return { ok: false, message: "Enter your full name and Roll Number / Faculty ID." };
@@ -1610,7 +1612,6 @@
     const client = getSupabaseClient();
     if (client) {
       const normalizedRoll = cleanId.toUpperCase();
-      const maxBooks = safeRole === "lecturer" ? 5 : 2;
       const { data, error } = await client.auth.signUp({
         email: identifierToEmail(cleanId),
         password: pwd,
@@ -1674,7 +1675,7 @@
       identifier: cleanId,
       role: safeRole,
       password: pwd,
-      maxBooks: safeRole === "lecturer" ? 5 : 2
+      maxBooks: maxBooks
     };
     localUsers.push(newUser);
     safeWriteJSON(LOCAL_USERS_KEY, localUsers);

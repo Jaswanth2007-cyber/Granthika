@@ -117,11 +117,9 @@ DECLARE
   v_name TEXT;
   v_max INT;
 BEGIN
-  v_role := COALESCE(NEW.raw_user_meta_data->>'role', 'student');
-  -- Prevent arbitrary public signups from claiming librarian privileges
-  IF v_role NOT IN ('student', 'lecturer') THEN
-    v_role := 'student';
-  END IF;
+  -- Enforce strict Student (2-book cap) on all public signups regardless of metadata;
+  -- Librarians promote Lecturer / Librarian privileges explicitly in profiles.
+  v_role := 'student';
 
   v_roll := UPPER(TRIM(COALESCE(
     NULLIF(NEW.raw_user_meta_data->>'roll_number', ''),
@@ -133,7 +131,7 @@ BEGIN
     v_roll
   ));
 
-  v_max := CASE WHEN v_role = 'lecturer' THEN 5 ELSE 2 END;
+  v_max := 2;
 
   INSERT INTO profiles (id, roll_number, full_name, role, max_books)
   VALUES (NEW.id, v_roll, v_name, v_role, v_max)
@@ -434,7 +432,7 @@ CREATE POLICY "profiles_select_own_or_librarian" ON profiles
 DROP POLICY IF EXISTS "profiles_insert_own" ON profiles;
 CREATE POLICY "profiles_insert_own" ON profiles
   FOR INSERT TO authenticated
-  WITH CHECK (auth.uid() = id AND role IN ('student', 'lecturer'));
+  WITH CHECK (auth.uid() = id AND role = 'student' AND max_books = 2);
 
 DROP POLICY IF EXISTS "profiles_update_librarian" ON profiles;
 CREATE POLICY "profiles_update_librarian" ON profiles

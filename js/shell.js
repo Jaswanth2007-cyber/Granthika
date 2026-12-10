@@ -61,7 +61,6 @@
   const modeRegisterTab = document.getElementById("mode-register");
   const registerFields = document.getElementById("register-fields");
   const regFullNameInput = document.getElementById("reg-fullname");
-  const regAccountTypeSelect = document.getElementById("reg-account-type");
   const loginCardTitle = document.getElementById("login-card-title");
   const loginForm = document.getElementById("login-form");
   const loginIdLabel = document.getElementById("login-id-label");
@@ -305,7 +304,6 @@
         ? await Store.registerAccount({
             fullName: regFullNameInput.value.trim(),
             identifier: id,
-            accountType: regAccountTypeSelect ? regAccountTypeSelect.value : "student",
             password: pwd,
             captchaToken: turnstileToken
           })
