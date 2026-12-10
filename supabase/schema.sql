@@ -393,8 +393,21 @@ SET search_path = public
 AS $$
 DECLARE
   v_clean TEXT := TRIM(COALESCE(p_query, ''));
+  v_lower TEXT := LOWER(v_clean);
 BEGIN
-  IF auth.uid() IS NULL OR v_clean = '' THEN
+  IF auth.uid() IS NULL OR CHAR_LENGTH(v_clean) < 4 THEN
+    RETURN;
+  END IF;
+
+  IF v_lower IN ('hello', 'hi', 'hey', 'heyy', 'hiii', 'test', 'testing', 'asdf', 'qwerty', 'qwert', 'zxcv', 'abcd', 'none', 'null', 'okay', 'bye') THEN
+    RETURN;
+  END IF;
+
+  IF v_lower ~* '^(where|which|how|what|who|when|is\s|are\s|can\s|do\s|does\s)' OR RIGHT(v_lower, 1) = '?' THEN
+    RETURN;
+  END IF;
+
+  IF REGEXP_REPLACE(v_lower, '\s+', '', 'g') ~* '^(.)\1+$' OR v_lower !~* '[aeiouy]' THEN
     RETURN;
   END IF;
 

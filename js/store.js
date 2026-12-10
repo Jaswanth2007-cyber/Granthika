@@ -1265,11 +1265,45 @@
     return trimmed + "@granthika.college";
   }
 
-  function shouldIgnoreUnmetQuery(query) {
-    const clean = String(query || "").trim();
-    if (!clean) return true;
+  function isValidBookDemandQuery(q) {
+    const clean = String(q || "").trim();
+    if (clean.length < 4) return false;
+
     const lower = clean.toLowerCase();
-    return /^(where|which|how|what|who|when|is\s|are\s|can\s|do\s|does\s)/i.test(lower) || lower.endsWith("?");
+    if (/^(where|which|how|what|who|when|is\s|are\s|can\s|do\s|does\s)/i.test(lower) || lower.endsWith("?")) {
+      return false;
+    }
+
+    const NOISE_WORDS = new Set([
+      "hello", "hi", "hey", "heyy", "hiii", "helloo", "test", "testing",
+      "asdf", "qwerty", "qwert", "zxcv", "abcd", "none", "null", "okay", "bye"
+    ]);
+    const lettersOnly = lower.replace(/[^a-z]/g, "");
+    if (NOISE_WORDS.has(lower) || NOISE_WORDS.has(lettersOnly)) return false;
+
+    const words = lower.split(/\s+/).filter(Boolean);
+    if (words.length > 0 && words.every((w) => NOISE_WORDS.has(w.replace(/[^a-z]/g, "")))) {
+      return false;
+    }
+
+    if (/^(.)\1+$/i.test(clean.replace(/\s+/g, "")) || /(.)\1{3,}/i.test(clean)) {
+      return false;
+    }
+
+    if (lettersOnly.length < 3 || !/[aeiouy]/i.test(lettersOnly)) {
+      return false;
+    }
+
+    if (
+      words.some((w) => {
+        const wl = w.replace(/[^a-z]/g, "");
+        return wl.length >= 5 && !/[aeiouy]/.test(wl);
+      })
+    ) {
+      return false;
+    }
+
+    return true;
   }
 
   function emit() {
@@ -1807,7 +1841,7 @@
     return added;
   }
 
-  async function recordSearch(query, resultCount, department) {
+  async function recordSearch(query, resultCount) {
     const clean = String(query || "").trim();
     if (!clean) return;
 
@@ -1820,34 +1854,69 @@
     if (state.searchHistory.length > 30) {
       state.searchHistory.length = 30;
     }
+    emit();
+  }
 
-    const shouldLogDemand = resultCount === 0 && !shouldIgnoreUnmetQuery(clean);
-    if (shouldLogDemand) {
-      const lower = clean.toLowerCase();
-      const existing = state.unmetDemand.find((u) => u.query.toLowerCase() === lower);
-      if (existing) {
-        existing.count += 1;
-        existing.lastSearched = daysAgoISO(0);
-      } else {
-        state.unmetDemand.unshift({
-          query: clean,
-          count: 1,
-          department: department || "General",
-          lastSearched: daysAgoISO(0)
-        });
-      }
+  async function requestTopicForLibrary(query, department) {
+    const clean = String(query || "").trim();
+    if (!isValidBookDemandQuery(clean)) {
+      return { ok: false, message: "Please enter a valid book title or topic." };
+    }
+
+    const lower = clean.toLowerCase();
+    const existing = state.unmetDemand.find((u) => u.query.toLowerCase() === lower);
+    if (existing) {
+      existing.count += 1;
+      existing.lastSearched = daysAgoISO(0);
+    } else {
+      state.unmetDemand.unshift({
+        query: clean,
+        count: 1,
+        department: department || "General",
+        lastSearched: daysAgoISO(0)
+      });
     }
     emit();
 
     const client = getSupabaseClient();
-    if (client && shouldLogDemand) {
+    if (client) {
       try {
         await client.rpc("log_unmet_demand", {
           p_query: clean,
           p_department: department || "General"
         });
+        await hydrateFromSupabase();
       } catch (_) {}
     }
+
+    return { ok: true, query: clean };
+  }
+
+  async function dismissUnmetDemand(id, query) {
+    const lower = String(query || "").trim().toLowerCase();
+    const before = state.unmetDemand.length;
+    state.unmetDemand = state.unmetDemand.filter((u) => {
+      if (id && u.id === id) return false;
+      if (!id && lower && u.query.toLowerCase() === lower) return false;
+      if (id && lower && u.query.toLowerCase() === lower) return false;
+      return true;
+    });
+    if (state.unmetDemand.length !== before) {
+      emit();
+    }
+
+    const client = getSupabaseClient();
+    if (client) {
+      try {
+        if (id) {
+          await client.from("unmet_demand").delete().eq("id", id);
+        } else if (query) {
+          await client.from("unmet_demand").delete().eq("query", String(query).trim());
+        }
+        await hydrateFromSupabase();
+      } catch (_) {}
+    }
+    return true;
   }
 
   function clearSearchHistory() {
@@ -2296,7 +2365,10 @@
     getUnreadNotificationCount,
     markNotificationsRead,
     toggleSavedBook,
+    isValidBookDemandQuery,
     recordSearch,
+    requestTopicForLibrary,
+    dismissUnmetDemand,
     clearSearchHistory,
     addAlert,
     removeAlert,

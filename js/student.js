@@ -25,7 +25,8 @@
     },
     browseSort: "popular",
     openBookId: null,
-    drawerFeedback: null
+    drawerFeedback: null,
+    requestedQueries: new Set()
   };
 
   const bookDrawer = document.getElementById("book-drawer");
@@ -539,11 +540,7 @@
               ${
                 searchOut.results.length
                   ? `<div class="book-grid">${searchOut.results.map(renderBookCard).join("")}</div>`
-                  : `<div class="empty-state">
-                      <h3>No matching books on the shelf yet</h3>
-                      <p>We searched all ${state.books.length} Central Library titles and logged “${esc(studentState.query || "your filter")}” in Demand Insights so librarians can review it for purchase.</p>
-                      <button type="button" class="btn btn-ghost" id="empty-reset-btn">Show all recommendations</button>
-                    </div>`
+                  : renderZeroMatchEmptyState(state.books.length)
               }
             </section>`
           : ""
@@ -563,6 +560,58 @@
     `;
 
     bindSearchAndFilterControls(mainEl, "home");
+
+    bindEmptyStateControls(mainEl);
+  }
+
+  function renderZeroMatchEmptyState(totalCount) {
+    const cleanQ = studentState.query.trim();
+    const validRequest = Boolean(
+      cleanQ && typeof Store.isValidBookDemandQuery === "function" && Store.isValidBookDemandQuery(cleanQ)
+    );
+    const alreadyRequested = validRequest && studentState.requestedQueries.has(cleanQ.toLowerCase());
+
+    if (!validRequest) {
+      return `<div class="empty-state">
+        <h3>No matching books found</h3>
+        <p>We searched all ${totalCount} Central Library titles. Try a full subject name or book title, or clear active filters.</p>
+        <button type="button" class="btn btn-ghost" id="empty-reset-btn">Show all recommendations</button>
+      </div>`;
+    }
+
+    return `<div class="empty-state">
+      <h3>No matching books on the shelf yet</h3>
+      <p>We searched all ${totalCount} Central Library titles for “${esc(cleanQ)}”. Want librarians to consider stocking it?</p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; margin-top:0.4rem;">
+        <button type="button" class="btn ${alreadyRequested ? "btn-ghost" : "btn-primary"}" id="empty-request-btn" data-query="${esc(cleanQ)}" ${alreadyRequested ? "disabled" : ""}>
+          ${alreadyRequested ? "Requested ✓" : "Request this topic for the library"}
+        </button>
+        <button type="button" class="btn btn-ghost" id="empty-reset-btn">Show all recommendations</button>
+      </div>
+    </div>`;
+  }
+
+  function bindEmptyStateControls(mainEl) {
+    const reqBtn = mainEl.querySelector("#empty-request-btn");
+    if (reqBtn) {
+      reqBtn.addEventListener("click", async () => {
+        const q = reqBtn.dataset.query || studentState.query.trim();
+        if (!q || studentState.requestedQueries.has(q.toLowerCase())) return;
+        reqBtn.disabled = true;
+        reqBtn.textContent = "Requesting…";
+        const dept = studentState.filters.department !== "All" ? studentState.filters.department : "General";
+        const res = await Store.requestTopicForLibrary(q, dept);
+        if (res && res.ok) {
+          studentState.requestedQueries.add(q.toLowerCase());
+          reqBtn.textContent = "Requested ✓";
+          reqBtn.classList.remove("btn-primary");
+          reqBtn.classList.add("btn-ghost");
+        } else {
+          reqBtn.disabled = false;
+          reqBtn.textContent = "Request this topic for the library";
+        }
+      });
+    }
 
     const emptyReset = mainEl.querySelector("#empty-reset-btn");
     if (emptyReset) {
@@ -623,14 +672,12 @@
       ${
         list.length
           ? `<section class="book-grid">${list.map(renderBookCard).join("")}</section>`
-          : `<div class="empty-state">
-              <h3>No books match those filters</h3>
-              <p>Try clearing one of the department, subject, or availability filters.</p>
-            </div>`
+          : renderZeroMatchEmptyState(state.books.length)
       }
     `;
 
     bindSearchAndFilterControls(mainEl, "browse");
+    bindEmptyStateControls(mainEl);
   }
 
   function renderMyLibrary(state, session, mainEl) {

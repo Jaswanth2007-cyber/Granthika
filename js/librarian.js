@@ -649,7 +649,7 @@
       <div class="page-head">
         <div>
           <h1>Demand Insights</h1>
-          <p>Wanted but not on the shelf — every student search that returned zero matches appears here live.</p>
+          <p>Wanted but not on the shelf — explicit student topic requests appear here live for triage.</p>
         </div>
         <span class="rack-chip">${sorted.length} unmet topics</span>
       </div>
@@ -676,14 +676,17 @@
                     return `<li class="history-row">
                       <div>
                         <div class="history-query">${esc(u.query)}</div>
-                        <div class="history-meta">${Number(u.count) || 1} zero-result searches · Last searched ${esc(u.lastSearched || "today")}</div>
+                        <div class="history-meta">${Number(u.count) || 1} student request(s) · Last requested ${esc(u.lastSearched || "today")}</div>
                       </div>
                       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
                         <select class="js-dem-dept" data-idx="${idx}" aria-label="Department for ${esc(u.query)}" style="min-height:34px; padding:0.25rem 0.5rem; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-input); color:var(--text-primary); font-size:0.82rem;">
                           ${DEPARTMENTS.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("")}
                         </select>
                         <button type="button" class="btn ${alreadyAdded ? "btn-ghost" : "btn-primary"} btn-sm js-add-purchase" data-query="${esc(u.query)}" data-idx="${idx}">
-                          ${alreadyAdded ? "In purchase list" : "Add to purchase list"}
+                          ${alreadyAdded ? "In purchase list" : "Add to Purchase List"}
+                        </button>
+                        <button type="button" class="btn btn-danger-ghost btn-sm js-dismiss-demand" data-id="${esc(u.id || "")}" data-query="${esc(u.query)}">
+                          Dismiss
                         </button>
                       </div>
                     </li>`;
@@ -706,9 +709,18 @@
         const dept = deptSel ? deptSel.value : "General";
         const item = await Store.addToPurchaseList(btn.dataset.query, dept);
         if (item) {
-          libState.statusNotice = `Added "${item.topic}" (${item.demandCount} searches) to Purchase List.`;
+          libState.statusNotice = `Added "${item.topic}" (${item.demandCount} requests) to Purchase List.`;
           if (global.GranthikaShell) global.GranthikaShell.renderCurrentPage();
         }
+      });
+    });
+
+    mainEl.querySelectorAll(".js-dismiss-demand").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        await Store.dismissUnmetDemand(btn.dataset.id, btn.dataset.query);
+        libState.statusNotice = `Dismissed "${btn.dataset.query}" from Demand Insights.`;
+        if (global.GranthikaShell) global.GranthikaShell.renderCurrentPage();
       });
     });
   }
